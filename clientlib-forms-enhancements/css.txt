@@ -1,0 +1,3 @@
+#base=css
+option-icons.css
+star-rating.css

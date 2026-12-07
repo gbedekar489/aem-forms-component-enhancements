@@ -1,0 +1,180 @@
+/* =========================================
+   Dropdown icons
+   ========================================= */
+
+@supports (appearance: base-select) {
+
+    /* Enable native customizable dropdown */
+    .cmp-adaptiveform-dropdown__widget--icons,
+    .cmp-adaptiveform-dropdown__widget--icons::picker(select) {
+        appearance: base-select;
+    }
+
+    /* Align icons and display text */
+    .cmp-adaptiveform-dropdown__widget--icons option,
+    .cmp-adaptiveform-dropdown__widget--icons selectedcontent {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    /* Configure icon dimensions */
+    .cmp-adaptiveform-dropdown__widget--icons img {
+        width: 24px;
+        height: 16px;
+        object-fit: contain;
+    }
+
+    /* Hide checkmark for the empty placeholder */
+    .cmp-adaptiveform-dropdown__widget--icons
+    option[value=""]::checkmark,
+    .cmp-adaptiveform-dropdown__widget--icons
+    option:not([value]):disabled::checkmark {
+        display: none;
+    }
+}
+
+
+/* =========================================
+   Checkbox and Radio Button icons
+   ========================================= */
+
+/* Align native input, icon and display text */
+.cmp-adaptiveform-checkboxgroup__option-label--icons,
+.cmp-adaptiveform-radiobutton__option-label--icons {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Configure icon dimensions */
+.cmp-adaptiveform-checkboxgroup__option-label--icons
+img[data-option-icon],
+.cmp-adaptiveform-radiobutton__option-label--icons
+img[data-option-icon] {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+
+/* =========================================
+   Checkbox and Radio Button - Card Layout
+   ========================================= */
+
+/* Responsive card grid */
+.af-checkbox-cards
+.cmp-adaptiveform-checkboxgroup__widget,
+.af-radio-cards
+.cmp-adaptiveform-radiobutton__widget {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fill, minmax(min(100%, 180px), 240px));
+    justify-content: start;
+    gap: 16px;
+}
+
+/* Individual card container */
+.af-checkbox-cards
+.cmp-adaptiveform-checkboxgroup-item,
+.af-radio-cards
+.cmp-adaptiveform-radiobutton__option {
+    width: 100%;
+    margin: 0;
+    min-width: 0;
+}
+
+/* Card appearance */
+.af-checkbox-cards
+.cmp-adaptiveform-checkboxgroup__option-label,
+.af-radio-cards
+.cmp-adaptiveform-radiobutton__option-label {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 150px;
+    padding: 32px 16px 20px;
+    gap: 12px;
+    border: 2px solid #d1d5db;
+    border-radius: 12px;
+    background: #fff;
+    cursor: pointer;
+    transition: border-color 0.2s,
+                background-color 0.2s;
+}
+
+/* Position native input in the top-right corner */
+.af-checkbox-cards
+.cmp-adaptiveform-checkboxgroup__option-label
+input[type="checkbox"],
+.af-radio-cards
+.cmp-adaptiveform-radiobutton__option-label
+input[type="radio"] {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    margin: 0;
+}
+
+/* Larger icons for card layout */
+.af-checkbox-cards
+.cmp-adaptiveform-checkboxgroup__option-label
+img[data-option-icon],
+.af-radio-cards
+.cmp-adaptiveform-radiobutton__option-label
+img[data-option-icon] {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
+/* Card display text */
+.af-checkbox-cards
+.cmp-adaptiveform-checkboxgroup__option-label span,
+.af-radio-cards
+.cmp-adaptiveform-radiobutton__option-label span {
+    font-size: 16px;
+    font-weight: 500;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+/* Selected card */
+.af-checkbox-cards
+.cmp-adaptiveform-checkboxgroup__option-label:has(input:checked),
+.af-radio-cards
+.cmp-adaptiveform-radiobutton__option-label:has(input:checked) {
+    border-color: #2563eb;
+    background-color: #eff6ff;
+}
+
+/* Hover state */
+.af-checkbox-cards
+.cmp-adaptiveform-checkboxgroup__option-label:not(:has(input:disabled)):hover,
+.af-radio-cards
+.cmp-adaptiveform-radiobutton__option-label:not(:has(input:disabled)):hover {
+    border-color: #2563eb;
+}
+
+/* Keyboard accessibility */
+.af-checkbox-cards
+.cmp-adaptiveform-checkboxgroup__option-label:has(input:focus-visible),
+.af-radio-cards
+.cmp-adaptiveform-radiobutton__option-label:has(input:focus-visible) {
+    outline: 2px solid #2563eb;
+    outline-offset: 3px;
+}
+
+/* Disabled state */
+.af-checkbox-cards
+.cmp-adaptiveform-checkboxgroup__option-label:has(input:disabled),
+.af-radio-cards
+.cmp-adaptiveform-radiobutton__option-label:has(input:disabled) {
+    opacity: 0.6;
+    cursor: not-allowed;
+}

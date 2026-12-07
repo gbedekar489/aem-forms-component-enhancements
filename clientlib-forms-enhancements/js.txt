@@ -1,0 +1,3 @@
+#base=js
+locationpicker.js
+option-icons.js

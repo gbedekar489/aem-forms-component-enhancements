@@ -1,0 +1,98 @@
+/* =========================================
+   Radio Button Group - Star Rating
+   ========================================= */
+
+/* Horizontal star layout */
+.af-star-rating
+.cmp-adaptiveform-radiobutton__widget {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 8px;
+}
+
+/* Individual rating option */
+.af-star-rating
+.cmp-adaptiveform-radiobutton__option {
+    margin: 0;
+    padding: 0;
+}
+
+/* Star label */
+.af-star-rating
+.cmp-adaptiveform-radiobutton__option-label {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+/* Visually hide native radio and display text
+   while retaining accessibility */
+.af-star-rating
+.cmp-adaptiveform-radiobutton__option-label input[type="radio"],
+.af-star-rating
+.cmp-adaptiveform-radiobutton__option-label span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* Hide optional DAM icons in star rating mode */
+.af-star-rating
+img[data-option-icon] {
+    display: none;
+}
+
+/* Default unselected star */
+.af-star-rating
+.cmp-adaptiveform-radiobutton__option-label::after {
+    content: "\2605";
+    font-size: 44px;
+    line-height: 1.2;
+    color: #d1d5db;
+    transition: color 0.15s;
+}
+
+/* Highlight selected star */
+.af-star-rating
+.cmp-adaptiveform-radiobutton__option:has(input:checked)
+label::after {
+    color: #eab308;
+}
+
+/* Highlight all stars preceding the selected star */
+.af-star-rating
+.cmp-adaptiveform-radiobutton__option:has(
+    ~ .cmp-adaptiveform-radiobutton__option input:checked
+) label::after {
+    color: #eab308;
+}
+
+/* Hover state */
+.af-star-rating
+.cmp-adaptiveform-radiobutton__option-label:not(:has(input:disabled)):hover::after {
+    color: #f59e0b;
+}
+
+/* Keyboard accessibility */
+.af-star-rating
+.cmp-adaptiveform-radiobutton__option-label:has(input:focus-visible) {
+    outline: 2px solid #2563eb;
+    outline-offset: 4px;
+    border-radius: 4px;
+}
+
+/* Disabled state */
+.af-star-rating
+.cmp-adaptiveform-radiobutton__option-label:has(input:disabled) {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
