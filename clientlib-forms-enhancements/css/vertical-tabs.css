@@ -1,0 +1,142 @@
+/* =========================================
+   Vertical Tabs - Enhanced Layout
+   ========================================= */
+
+.af-enhanced-tabs
+.cmp-verticaltabs__tablist {
+    width: 240px;
+    min-width: 240px;
+}
+
+/* Hide default numbered indicator
+   when a custom icon is available */
+
+.af-enhanced-tabs
+.cmp-verticaltabs__tab.af-tab-with-icon::before {
+    display: none !important;
+}
+
+/* Align tab icon and title */
+
+.af-enhanced-tabs
+.cmp-verticaltabs__tab.af-tab-with-icon {
+    display: flex;
+    align-items: center;
+    padding: 16px;
+    gap: 12px;
+}
+
+/* Icon dimensions */
+
+.af-enhanced-tabs
+.cmp-verticaltabs__tab img[data-tab-icon] {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+/* Active tab */
+
+.af-enhanced-tabs
+.cmp-verticaltabs__tab--active {
+    background-color: #eff6ff;
+    color: #2563eb;
+    border-left: 4px solid #2563eb;
+}
+
+/* Keyboard focus */
+
+.af-enhanced-tabs
+.cmp-verticaltabs__tab:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: -2px;
+}
+
+
+/* =========================================
+   Vertical Tabs - Progress Bar
+   ========================================= */
+
+.af-show-progress .af-form-progress {
+    width: 100%;
+    margin-bottom: 24px;
+}
+
+.af-progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 16px;
+}
+
+.af-progress-header strong {
+    color: #2563eb;
+    font-size: 20px;
+}
+
+.af-form-progress progress {
+    appearance: none;
+    width: 100%;
+    height: 10px;
+    border: none;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #e5e7eb;
+    accent-color: #2563eb;
+}
+
+.af-form-progress progress::-webkit-progress-bar {
+    background: #e5e7eb;
+    border-radius: 10px;
+}
+
+.af-form-progress progress::-webkit-progress-value {
+    background: #2563eb;
+    border-radius: 10px;
+    transition: width 0.3s ease;
+}
+
+.af-form-progress progress::-moz-progress-bar {
+    background: #2563eb;
+}
+
+.af-progress-caption {
+    margin-top: 6px;
+    font-size: 13px;
+    color: #64748b;
+}
+
+/* Responsive navigation width */
+
+/* =========================================
+   Vertical Tabs - Mobile Layout
+   ========================================= */
+
+@media (max-width: 600px) {
+
+    /* Hide custom icons on mobile devices */
+    .af-enhanced-tabs
+    .cmp-verticaltabs__tab img[data-tab-icon] {
+        display: none;
+    }
+
+    /* Responsive navigation width */
+    .af-enhanced-tabs
+    .cmp-verticaltabs__tablist {
+        width: 35%;
+        min-width: 0;
+    }
+
+    /* Improve tab title readability */
+    .af-enhanced-tabs
+    .cmp-verticaltabs__tab.af-tab-with-icon {
+        padding: 12px 8px;
+        font-size: 14px;
+        gap: 0;
+        overflow-wrap: normal;
+        word-break: normal;
+        white-space: normal;
+    }
+}

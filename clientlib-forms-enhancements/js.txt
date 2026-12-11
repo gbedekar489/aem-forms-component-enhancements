@@ -1,3 +1,5 @@
 #base=js
 locationpicker.js
 option-icons.js
+vertical-tabs.js
+display-image-preview.js

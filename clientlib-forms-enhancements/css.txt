@@ -1,3 +1,5 @@
 #base=css
 option-icons.css
 star-rating.css
+vertical-tabs.css
+inline-image.css

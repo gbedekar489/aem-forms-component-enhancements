@@ -16,6 +16,7 @@ These enhancements leverage standard HTML, JavaScript, CSS, and the AEM Style Sy
 | Selectable checkbox cards | Checkbox Group |
 | Selectable radio button cards | Radio Button Group |
 | Star rating | Radio Button Group |
+| Inline image preview | File Attachment | Rule Editor custom function |
 
 ## Prerequisites
 
@@ -99,6 +100,28 @@ The implementation uses Photon for address search, Leaflet for map rendering, an
 Review the configuration in `locationpicker.js` to adapt the implementation to your form requirements.
 
 Refer to the corresponding Experience League tutorial for detailed configuration instructions.
+
+## Configure inline image previews
+
+The inline image preview enhancement displays uploaded images directly within an Adaptive Form using the existing File Attachment Core Component.
+
+1. Configure `aemforms.enhancements` as a custom function client library category in the Adaptive Form Container.
+1. Add a File Attachment component to the Adaptive Form.
+1. Open the Rule Editor for the File Attachment component.
+1. Configure a rule to invoke the **Display Image Preview**
+   custom function when the attachment value changes.
+1. Preview the form and upload an image.
+
+The enhancement supports JPEG, PNG, GIF, and WebP images, including multiple image attachments.
+
+The preview is cleared when the attachment is removed and the rule executes.
+
+### Implementation files
+
+* `js/display-image-preview.js`
+* `css/inline-image.css`
+
+No external JavaScript libraries are required.
 
 ## Browser compatibility
 

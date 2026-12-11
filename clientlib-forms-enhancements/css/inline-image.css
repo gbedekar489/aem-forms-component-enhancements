@@ -1,0 +1,19 @@
+.cmp-adaptiveform-fileinput__preview {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.cmp-adaptiveform-fileinput__preview:empty {
+    display: none;
+}
+
+.cmp-adaptiveform-fileinput__preview img {
+    max-width: 320px;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+}
